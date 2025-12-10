@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behind the Desk: What They Don't Tell You About Teaching</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-slogan {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.5s both;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: #fff;
+            color: #667eea;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            animation: fadeInUp 1s ease 0.8s both;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .card ul {
+            line-height: 1.8;
+        }
+
+        .interactive-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+        }
+
+        .scenario-box {
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .choice-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: #fff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .choice-button:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .stats-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .stats-number {
+            font-size: 5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stats-text {
+            font-size: 1.5rem;
+        }
+
+        .quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid #667eea;
+            margin: 40px 0;
+            border-radius: 10px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .testimonial {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .testimonial h4 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial p {
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .testimonial-author {
+            margin-top: 15px;
+            font-style: italic;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .observation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .observation-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .learning-theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .theory-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .theory-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .theory-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .theory-card p {
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .philosophy-box {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .ethics-scenario {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-time {
+            flex: 1;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+            padding: 20px;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .timeline-content h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .timeline-content p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .bloom-level {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .bloom-level:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateX(10px);
+        }
+
+        .bloom-level h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .bloom-level p {
+            color: #ccc;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .bloom-level strong {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-slogan {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-number {
+                font-size: 3rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                padding-left: 50px;
+            }
+
+            .timeline-time {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Behind the Desk</h1>
+            <p>What they do not tell you about teaching...until now</p>
+            <div class="hero-slogan">Teaching is a walk in the park...the Jurassic Park 🦖</div>
+        </div>
+    </div>
+
+    <!-- Discover the Truth Section -->
+    <div class="section" style="padding: 60px 20px;">
+        <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+            <button class="cta-button" onclick="document.getElementById('ultimate-sandbox').scrollIntoView({behavior: 'smooth'})">
+                Explore the Reality
+            </button>
+        </div>
+    </div>
+
+    <!-- Ultimate Sandbox Section -->
+    <div id="ultimate-sandbox" class="section" style="padding: 60px 20px; background: rgba(255,255,255,0.02);">
+        <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                The Ultimate Sandbox: Building Worlds in the Classroom
+            </h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #ccc;">
+                Teaching is not just about reading from textbooks. It is all about creating fun experiences, tackling challenges, shaping futures, and making a difference in lives, all before lunchtime.
+            </p>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="section">
+        <div class="stats-box">
+            <div class="stats-number">1 Teacher</div>
+            <div class="stats-text">can impact over 2,000 students in their career</div>
+            <p style="margin-top: 30px; font-size: 1.1rem;">Think about it: That is 2,000 futures you could help shape. 2,000 moments where you might be the reason someone does not give up. 2,000 chances to be the teacher you wish you had.</p>
+        </div>
+    </div>
+
+    <!-- 1. Lesson Planning -->
+    <div class="section">
+        <h2 class="section-title">1. Lesson Planning: Architecting Learning</h2>
+        <p class="section-subtitle">Every great lesson starts with a blueprint, the ABCD model.</p>
+        
+        <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 40px; margin: 40px 0; border: 1px solid rgba(255,255,255,0.1); overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <th style="padding: 20px; text-align: left; font-size: 1.3rem; border: 2px solid rgba(255,255,255,0.2);">Component</th>
+                        <th style="padding: 20px; text-align: left; font-size: 1.3rem; border: 2px solid rgba(255,255,255,0.2);">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: rgba(255,255,255,0.03);">
+                        <td style="padding: 20px; font-size: 1.2rem; font-weight: bold; color: #667eea; border: 1px solid rgba(255,255,255,0.1);">A - Audience</td>
+                        <td style="padding: 20px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">The student</td>
+                    </tr>
+                    <tr style="background: rgba(255,255,255,0.05);">
+                        <td style="padding: 20px; font-size: 1.2rem; font-weight: bold; color: #667eea; border: 1px solid rgba(255,255,255,0.1);">B - Behavior</td>
+                        <td style="padding: 20px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Measurable verb</td>
+                    </tr>
+                    <tr style="background: rgba(255,255,255,0.03);">
+                        <td style="padding: 20px; font-size: 1.2rem; font-weight: bold; color: #667eea; border: 1px solid rgba(255,255,255,0.1);">C - Condition</td>
+                        <td style="padding: 20px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Tools/support</td>
+                    </tr>
+                    <tr style="background: rgba(255,255,255,0.05);">
+                        <td style="padding: 20px; font-size: 1.2rem; font-weight: bold; color: #667eea; border: 1px solid rgba(255,255,255,0.1);">D - Degree</td>
+                        <td style="padding: 20px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Accuracy/independence</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 1.2rem; color: #ccc;">Teachers are architects of knowledge, but here is the secret:</p>
+
+        <div class="quote">
+            "You are not just planning lessons; you are designing moments that could change someone's life."
+        </div>
+
+        <p style="margin-top: 40px; font-size: 0.9rem; color: #999; font-style: italic; text-align: center;">Click each tab to explore</p>
+
+        <div style="margin-top: 20px;">
+            <!-- Objectives Tab -->
+            <button class="choice-button" style="text-align: left; font-size: 1.2rem;" onclick="
+                var content = this.nextElementSibling;
+                if(content.style.display === 'block') {
+                    content.style.display = 'none';
+                    this.style.background = 'rgba(255,255,255,0.1)';
+                } else {
+                    content.style.display = 'block';
+                    this.style.background = 'rgba(102, 126, 234, 0.3)';
+                }
+            ">
+                📋 Objectives
+            </button>
+            <div style="display: none; background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; margin: 10px 0 20px 0; border-left: 4px solid #667eea;">
+                <p style="color: #ccc; line-height: 1.6; font-size: 1.1rem;">What will students learn? Every lesson needs clear, measurable goals that align with state standards and student needs. The real question is: "What do you want them to remember the most?"</p>
+            </div>
+
+            <!-- Engagement Tab -->
+            <button class="choice-button" style="text-align: left; font-size: 1.2rem;" onclick="
+                var content = this.nextElementSibling;
+                if(content.style.display === 'block') {
+                    content.style.display = 'none';
+                    this.style.background = 'rgba(255,255,255,0.1)';
+                } else {
+                    content.style.display = 'block';
+                    this.style.background = 'rgba(102, 126, 234, 0.3)';
+                }
+            ">
+                🎯 Engagement
+            </button>
+            <div style="display: none; background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; margin: 10px 0 20px 0; border-left: 4px solid #667eea;">
+                <p style="color: #ccc; line-height: 1.6; font-size: 1.1rem;">How do you hook them in the first 5 minutes? Great teachers know the power of a compelling opening that grabs attention. Imagine starting class with a movement, mystery, real item, or short video hook that makes them NEED to know the answer.</p>
+            </div>
+
+            <!-- The Teacher Moves Tab -->
+            <button class="choice-button" style="text-align: left; font-size: 1.2rem;" onclick="
+                var content = this.nextElementSibling;
+                if(content.style.display === 'block') {
+                    content.style.display = 'none';
+                    this.style.background = 'rgba(255,255,255,0.1)';
+                } else {
+                    content.style.display = 'block';
+                    this.style.background = 'rgba(102, 126, 234, 0.3)';
+                }
+            ">
+                ✨ The Teacher Moves
+            </button>
+            <div style="display: none; background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; margin: 10px 0 20px 0; border-left: 4px solid #667eea;">
+                <p style="font-size: 1.1rem; margin-bottom: 20px; color: #ccc;">The order is intentional…</p>
+                <div style="display: grid; gap: 20px;">
+                    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="color: #667eea; margin-bottom: 10px; font-size: 1.2rem;">"I Do" – Teacher Modeling</h4>
+                        <p style="color: #ccc;"><strong>If you skip:</strong> Students do not understand the expectations</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="color: #667eea; margin-bottom: 10px; font-size: 1.2rem;">"We Do" – Guided Practice</h4>
+                        <p style="color: #ccc;"><strong>If you skip:</strong> Students can get overwhelmed</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="color: #667eea; margin-bottom: 10px; font-size: 1.2rem;">"You Do" – Independent Practice</h4>
+                        <p style="color: #ccc;"><strong>If you skip:</strong> Teacher does not know what was actually learned</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formative Assessment Tab -->
+            <button class="choice-button" style="text-align: left; font-size: 1.2rem;" onclick="
+                var content = this.nextElementSibling;
+                if(content.style.display === 'block') {
+                    content.style.display = 'none';
+                    this.style.background = 'rgba(255,255,255,0.1)';
+                } else {
+                    content.style.display = 'block';
+                    this.style.background = 'rgba(102, 126, 234, 0.3)';
+                }
+            ">
+                🔄 Formative Assessment
+            </button>
+            <div style="display: none; background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; margin: 10px 0 20px 0; border-left: 4px solid #667eea;">
+                <p style="color: #ccc; line-height: 1.6; font-size: 1.1rem; margin-bottom: 15px;">How do you know they got it? Teachers build in checks for understanding throughout, not just at the end. It is like being a detective, constantly looking for clues about who needs help and who is ready to move on. Some examples are:</p>
+                <ul style="margin-top: 15px; padding-left: 20px; color: #ccc; line-height: 2;">
+                    <li>Exit Ticket</li>
+                    <li>Quizzes</li>
+                    <li>Turn & talk</li>
+                    <li>Thumbs up/down</li>
+                    <li>Kahoot</li>
+                </ul>
+            </div>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 1.2rem; color: #ccc;">Here is the reality: A single lesson plan can take 2-3 hours to become perfect. Teachers create hundreds each year, constantly refining and adapting. Yes, it is time-consuming, but imagine knowing that the lesson you are creating might be the one that makes a student fall in love with learning. If it does not work, use differentiation for modification. The best plans have backup strategies because teaching is sometimes a live performance, not just scripted.</p>
+    </div>
+
+    <!-- 2. Classroom Management -->
+    <div class="section">
+        <h2 class="section-title">2. Classroom Management: The Invisible Art</h2>
+        <p class="section-subtitle">You walk into a classroom. 30 students, 30 different personalities, 30 different needs. How do you create an environment where everyone can learn? The three sections of classroom management are daily classroom procedure, behavioral management, and high expectations you have for your students.</p>
+        
+        <div class="interactive-section">
+            <h3 style="font-size: 2rem; margin-bottom: 20px;">Try This Scenario:</h3>
+            <div class="scenario-box">
+                <p style="font-size: 1.2rem; line-height: 1.8;">It is 1 pm, you are trying to teach math, but your students are restless after lunch. Two students are talking in the back, while another one has their head down on their desk. Then a student's iPad starts playing music from a YouTube video they are watching.</p>
+                <p style="font-size: 1.3rem; font-weight: bold; color: #667eea; margin-top: 20px;">What I would do:</p>
+            </div>
+            
+            <button class="choice-button" onclick="
+                var answer = this.nextElementSibling;
+                if(answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    this.style.background = 'rgba(255,255,255,0.1)';
+                } else {
+                    answer.style.display = 'block';
+                    this.style.background = 'rgba(102, 126, 234, 0.3)';
+                }
+            ">
+                Option 1: Proximity Control
+            </button>
+            <div style="display: none; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 10px 0 20px 0; border-left: 4px solid #667eea;">
+                <p style="color: #ccc; line-height: 1.6;">Move closer to the arguing students while continuing your instruction. Your physical presence often redirects behavior without interrupting the lesson flow.</p>
+            </div>
+
+            <button class="choice-button" onclick="
+                var answer = this.nextElementSibling;
+                if(answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    this.style.background = 'rgba(255,255,255,0.1)';
+                } else {
+                    answer.style.display = 'block';
+                    this.style.background = 'rgba(102, 126, 234, 0.3)';
+                }
+            ">
+                Option 2: Non-Verbal Cue
+            </button>
+            <div style="display: none; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 10px 0 20px 0; border-left: 4px solid #667eea;">
+                <p style="color: #ccc; line-height: 1.6;">Casually walk over and tap the student with their head down as you continue to teach. A gentle touch can re-engage without calling them out publicly.</p>
+            </div>
+
+            <button class="choice-button" onclick="
+                var answer = this.nextElementSibling;
+                if(answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    this.style.background = 'rgba(255,255,255,0.1)';
+                } else {
+                    answer.style.display = 'block';
+                    this.style.background = 'rgba(102, 126, 234, 0.3)';
+                }
+            ">
+                Option 3: Direct Intervention
+            </button>
+            <div style="display: none; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 10px 0 20px 0; border-left: 4px solid #667eea;">
+                <p style="color: #ccc; line-height: 1.6;">Stop teaching and walk over to the student with the iPad music, take the iPad, and make them clip down on the behavior chart. Sometimes direct action is necessary, but use it sparingly as it disrupts learning for everyone.</p>
+            </div>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 1.2rem; color: #ccc;">Classroom management is not just about control; it is about creating an environment where effective learning can occur. The best teachers establish clear expectations, build relationships, and use practical strategies to prevent problems before they start. What to do when things go sideways? That is when you discover what kind of teacher you really are. The ability to stay calm, redirect with kindness, and keep 30 kids engaged is a superpower you develop over time.</p>
+    </div>
+
+    <!-- 3. Differentiated Instruction -->
+    <div class="section">
+        <h2 class="section-title">3. Differentiated Instruction: Teaching 30 Lessons at Once</h2>
+        <p class="section-subtitle">In any classroom, you have students reading at different levels, processing at various speeds, and learning in diverse ways. One-size-fits-all does not work in education, but here is where teaching gets really creative: You figure out how to reach every single one of them on their level.</p>
+        
+        <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 50px 30px; margin: 40px 0; border: 1px solid rgba(255,255,255,0.1); position: relative;">
+            <h3 style="font-size: 2rem; margin-bottom: 15px; color: #667eea; text-align: center;">Same Objective, Different Paths</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; color: #aaa; text-align: center;">Objective: Understand the water cycle</p>
+            <p style="font-size: 0.9rem; color: #999; font-style: italic; text-align: center; margin-bottom: 40px;">Click each path to explore</p>
+            
+            <!-- Central Objective Hub -->
+            <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 50px;">
+                <div style="width: 200px; height: 200px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.5); position: relative; z-index: 10;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">💧</div>
+                        <p style="font-weight: bold; font-size: 1.1rem;">Water Cycle</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Four Learning Paths -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 30px;">
+                <!-- Visual Learner Path -->
+                <div class="learning-path" onclick="
+                    var card = this;
+                    var detail = card.querySelector('.path-content');
+                    var arrow = card.querySelector('.path-arrow');
+                    var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                    
+                    if (isExpanded) {
+                        detail.style.maxHeight = '0';
+                        arrow.style.transform = 'rotate(0deg)';
+                    } else {
+                        detail.style.maxHeight = '500px';
+                        arrow.style.transform = 'rotate(90deg)';
+                    }
+                " style="cursor: pointer; position: relative;">
+                    <div style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(255, 159, 64, 0.2)); border: 2px solid #ff6b6b; border-radius: 20px; padding: 30px; transition: all 0.4s ease; height: 100%;">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">👁️</div>
+                            <h4 style="color: #ff6b6b; font-size: 1.5rem; margin-bottom: 10px;">Visual Learner</h4>
+                        </div>
+                        <div class="path-content" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                            <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                                <p style="color: #fff; line-height: 1.6;">Creates a colorful diagram with labels and arrows showing each stage. Uses color coding, visual hierarchy, and spatial organization to understand the cycle.</p>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 15px; color: #ff6b6b; font-size: 0.9rem; font-style: italic;"><span class="path-arrow" style="display: inline-block; transition: transform 0.3s ease;">►</span> Click to see approach</p>
+                    </div>
+                </div>
+
+                <!-- Kinesthetic Learner Path -->
+                <div class="learning-path" onclick="
+                    var card = this;
+                    var detail = card.querySelector('.path-content');
+                    var arrow = card.querySelector('.path-arrow');
+                    var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                    
+                    if (isExpanded) {
+                        detail.style.maxHeight = '0';
+                        arrow.style.transform = 'rotate(0deg)';
+                    } else {
+                        detail.style.maxHeight = '500px';
+                        arrow.style.transform = 'rotate(90deg)';
+                    }
+                " style="cursor: pointer; position: relative;">
+                    <div style="background: linear-gradient(135deg, rgba(76, 209, 55, 0.2), rgba(72, 219, 251, 0.2)); border: 2px solid #4cd137; border-radius: 20px; padding: 30px; transition: all 0.4s ease; height: 100%;">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">🤸</div>
+                            <h4 style="color: #4cd137; font-size: 1.5rem; margin-bottom: 10px;">Kinesthetic Learner</h4>
+                        </div>
+                        <div class="path-content" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                            <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                                <p style="color: #fff; line-height: 1.6;">Builds a physical model representing evaporation, condensation, and precipitation. Learns by touching, moving, and constructing with their hands.</p>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 15px; color: #4cd137; font-size: 0.9rem; font-style: italic;"><span class="path-arrow" style="display: inline-block; transition: transform 0.3s ease;">►</span> Click to see approach</p>
+                    </div>
+                </div>
+
+                <!-- Auditory Learner Path -->
+                <div class="learning-path" onclick="
+                    var card = this;
+                    var detail = card.querySelector('.path-content');
+                    var arrow = card.querySelector('.path-arrow');
+                    var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                    
+                    if (isExpanded) {
+                        detail.style.maxHeight = '0';
+                        arrow.style.transform = 'rotate(0deg)';
+                    } else {
+                        detail.style.maxHeight = '500px';
+                        arrow.style.transform = 'rotate(90deg)';
+                    }
+                " style="cursor: pointer; position: relative;">
+                    <div style="background: linear-gradient(135deg, rgba(255, 195, 0, 0.2), rgba(255, 152, 0, 0.2)); border: 2px solid #ffc300; border-radius: 20px; padding: 30px; transition: all 0.4s ease; height: 100%;">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">🎵</div>
+                            <h4 style="color: #ffc300; font-size: 1.5rem; margin-bottom: 10px;">Auditory Learner</h4>
+                        </div>
+                        <div class="path-content" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                            <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                                <p style="color: #fff; line-height: 1.6;">Creates a rap or song explaining the process and teaches it to their peers. Uses rhythm, repetition, and verbal patterns to remember concepts.</p>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 15px; color: #ffc300; font-size: 0.9rem; font-style: italic;"><span class="path-arrow" style="display: inline-block; transition: transform 0.3s ease;">►</span> Click to see approach</p>
+                    </div>
+                </div>
+
+                <!-- Reading/Writing Learner Path -->
+                <div class="learning-path" onclick="
+                    var card = this;
+                    var detail = card.querySelector('.path-content');
+                    var arrow = card.querySelector('.path-arrow');
+                    var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                    
+                    if (isExpanded) {
+                        detail.style.maxHeight = '0';
+                        arrow.style.transform = 'rotate(0deg)';
+                    } else {
+                        detail.style.maxHeight = '500px';
+                        arrow.style.transform = 'rotate(90deg)';
+                    }
+                " style="cursor: pointer; position: relative;">
+                    <div style="background: linear-gradient(135deg, rgba(155, 89, 182, 0.2), rgba(142, 68, 173, 0.2)); border: 2px solid #9b59b6; border-radius: 20px; padding: 30px; transition: all 0.4s ease; height: 100%;">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">📝</div>
+                            <h4 style="color: #9b59b6; font-size: 1.5rem; margin-bottom: 10px;">Reading/Writing</h4>
+                        </div>
+                        <div class="path-content" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                            <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                                <p style="color: #fff; line-height: 1.6;">Writes a detailed narrative from a water droplet's perspective. Uses written expression and storytelling to process and demonstrate understanding.</p>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 15px; color: #9b59b6; font-size: 0.9rem; font-style: italic;"><span class="path-arrow" style="display: inline-block; transition: transform 0.3s ease;">►</span> Click to see approach</p>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .learning-path:hover > div {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+                }
+            </style>
+        </div>
+
+        <div class="quote">
+            "Teaching means meeting students where they are and preparing multiple pathways to success. It is exhausting, exciting, and essential all at once. When you see that kid who 'hates science' suddenly have 'the light bulb moment' because you finally find the way they learn best, that feeling is indescribable." - J. Johnson
+        </div>
+    </div>
+
+    <!-- 4. Building Relationships -->
+    <div class="section">
+        <h2 class="section-title">4. Building Relationships: The Foundation of Everything</h2>
+        <p class="section-subtitle">Students will not learn from people they do not trust. Before you can teach the curriculum, you have to make a connection. This is not a part you can skip because it is the actual foundation of teaching. You could have the most brilliant lesson plan in the world, but if your students do not feel safe, seen, or valued, then they will not learn.</p>
+        
+        <p style="margin-top: 40px; font-size: 0.9rem; color: #999; font-style: italic; text-align: center;">Click each card to read their story</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px;">
+            <!-- Card 1: They Remember -->
+            <div class="relationship-card" onclick="this.classList.toggle('flipped')" style="height: 400px; perspective: 1000px; cursor: pointer;">
+                <div class="relationship-card-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d;">
+                    <!-- Front -->
+                    <div class="relationship-card-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2)); border-radius: 20px; padding: 40px; border: 2px solid rgba(102, 126, 234, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">💙</div>
+                        <h3 style="color: #667eea; font-size: 2rem; margin-bottom: 15px;">They Remember</h3>
+                        <p style="color: #aaa; font-size: 1.1rem;">When you notice...</p>
+                    </div>
+                    <!-- Back -->
+                    <div class="relationship-card-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; overflow-y: auto;">
+                        <p style="color: #fff; line-height: 1.8; font-size: 1rem;">"My teacher noticed I was quiet and seemed bothered about something, so she checked in with me. That conversation changed how I kept things bottled up. I was dealing with family stuff, and she was the only adult who noticed. I am now getting help in therapy, all because she cared."</p>
+                        <p style="color: rgba(255,255,255,0.7); font-style: italic; margin-top: 20px; font-size: 0.9rem;">– E. H., Former Student</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: They See You -->
+            <div class="relationship-card" onclick="this.classList.toggle('flipped')" style="height: 400px; perspective: 1000px; cursor: pointer;">
+                <div class="relationship-card-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d;">
+                    <!-- Front -->
+                    <div class="relationship-card-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(255, 159, 64, 0.2)); border-radius: 20px; padding: 40px; border: 2px solid rgba(255, 107, 107, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🎯</div>
+                        <h3 style="color: #ff6b6b; font-size: 2rem; margin-bottom: 15px;">They See You</h3>
+                        <p style="color: #aaa; font-size: 1.1rem;">When you make them matter...</p>
+                    </div>
+                    <!-- Back -->
+                    <div class="relationship-card-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #ff6b6b, #ff9f40); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; overflow-y: auto;">
+                        <p style="color: #fff; line-height: 1.8; font-size: 1rem;">"She learned how to pronounce my name correctly on the first day. In every other class, teachers butchered my name or gave up. She practiced until she got it right. Such a small thing, but it showed me that I mattered."</p>
+                        <p style="color: rgba(255,255,255,0.7); font-style: italic; margin-top: 20px; font-size: 0.9rem;">- V.G., Former Student</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: They Believe -->
+            <div class="relationship-card" onclick="this.classList.toggle('flipped')" style="height: 400px; perspective: 1000px; cursor: pointer;">
+                <div class="relationship-card-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d;">
+                    <!-- Front -->
+                    <div class="relationship-card-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(255, 195, 0, 0.2), rgba(255, 152, 0, 0.2)); border-radius: 20px; padding: 40px; border: 2px solid rgba(255, 195, 0, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">✨</div>
+                        <h3 style="color: #ffc300; font-size: 2rem; margin-bottom: 15px;">They Believe</h3>
+                        <p style="color: #aaa; font-size: 1.1rem;">When you see their potential...</p>
+                    </div>
+                    <!-- Back -->
+                    <div class="relationship-card-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #ffc300, #ff9800); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; overflow-y: auto;">
+                        <p style="color: #fff; line-height: 1.8; font-size: 1rem;">"My third-grade teacher believed in me even when I did not believe in myself. She told me I could do better than just turn in a blank worksheet with a zero that I wrote myself. I asked her why she cared, and she told me that she knew I was too smart for that. She stayed after school twice a week to help me. Now, I am in seventh grade, making Bs and Cs. I still have the note she wrote to me that said, 'You have got this!'"</p>
+                        <p style="color: rgba(255,255,255,0.7); font-style: italic; margin-top: 20px; font-size: 0.9rem;">– J.H., Former Student</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: They Stay -->
+            <div class="relationship-card" onclick="this.classList.toggle('flipped')" style="height: 400px; perspective: 1000px; cursor: pointer;">
+                <div class="relationship-card-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d;">
+                    <!-- Front -->
+                    <div class="relationship-card-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(76, 209, 55, 0.2), rgba(72, 219, 251, 0.2)); border-radius: 20px; padding: 40px; border: 2px solid rgba(76, 209, 55, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🌟</div>
+                        <h3 style="color: #4cd137; font-size: 2rem; margin-bottom: 15px;">They Stay</h3>
+                        <p style="color: #aaa; font-size: 1.1rem;">When you show up...</p>
+                    </div>
+                    <!-- Back -->
+                    <div class="relationship-card-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #4cd137, #48dbfb); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; overflow-y: auto;">
+                        <p style="color: #fff; line-height: 1.8; font-size: 1rem;">"My third-grade teacher showed up to my fourth-grade honor society induction, my fifth-grade graduation, and my sixth and seventh grade chorus concerts. She always shows up to support me, even when I was struggling everywhere else. She kept her word five years ago, when she said I could always count on her. I always go to visit the classroom she is in whenever she is at my school."</p>
+                        <p style="color: rgba(255,255,255,0.7); font-style: italic; margin-top: 20px; font-size: 0.9rem;">– L.W., Former Student</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .relationship-card.flipped .relationship-card-inner {
+                transform: rotateY(180deg);
+            }
+            .relationship-card:hover .relationship-card-front {
+                transform: scale(1.02);
+                transition: transform 0.3s ease;
+            }
+        </style>
+
+        <p style="margin-top: 40px; font-size: 1.2rem; color: #ccc;">Great teachers learn their students' names, interests, struggles, motivations, and dreams. They show up, listen actively, pay attention, and create classrooms where students feel seen, heard, and valued. Student relationships are not a waste of time because to some, they are everything. This is the part of teaching that keeps you going when the paperwork is overwhelming, and the pay is low. You are not just teaching a curriculum, but you are making a difference in their lives.</p>
+    </div>
+
+    <!-- 5. The Art of Observation -->
+    <div class="section">
+        <h2 class="section-title">5. The Art of Observation: What Teachers Notice</h2>
+        <p class="section-subtitle">Most teachers develop superhuman awareness, and in 30 seconds, they can read the room and adjust. There is objective observation, which means "The student completed three math problems in five minutes," and subjective which means "The student did well on math."</p>
+        
+        <div style="background: linear-gradient(135deg, rgba(30, 60, 114, 0.3), rgba(42, 82, 152, 0.3)); border-radius: 20px; padding: 50px 30px; margin: 40px 0; border: 2px solid rgba(102, 126, 234, 0.3); position: relative;">
+            <h3 style="font-size: 2rem; margin-bottom: 15px; color: #667eea; text-align: center;">🔍 Teacher Vision Modes</h3>
+            <p style="font-size: 0.9rem; color: #999; font-style: italic; text-align: center; margin-bottom: 40px;">Click each mode to activate teacher observation powers</p>
+            
+            <!-- Central "Eye" or Classroom Visual -->
+            <div style="display: flex; justify-content: center; margin-bottom: 50px;">
+                <div style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(102, 126, 234, 0.5); animation: pulse 2s infinite;">
+                    <div style="font-size: 4rem;">👁️</div>
+                </div>
+            </div>
+
+            <style>
+                @keyframes pulse {
+                    0%, 100% { box-shadow: 0 0 50px rgba(102, 126, 234, 0.5); }
+                    50% { box-shadow: 0 0 80px rgba(102, 126, 234, 0.8); }
+                }
+                .observation-mode {
+                    transition: all 0.3s ease;
+                }
+                .observation-mode:hover {
+                    transform: scale(1.05);
+                }
+                .observation-mode.active {
+                    box-shadow: 0 0 30px currentColor !important;
+                }
+            </style>
+
+            <!-- Observation Modes Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                
+                <!-- Body Language Mode -->
+                <div class="observation-mode" onclick="
+                    document.querySelectorAll('.observation-mode').forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    var detail = this.querySelector('.mode-detail');
+                    var allDetails = document.querySelectorAll('.mode-detail');
+                    allDetails.forEach(d => d.style.maxHeight = '0');
+                    detail.style.maxHeight = '300px';
+                " style="background: rgba(255,107,107,0.1); border: 2px solid #ff6b6b; border-radius: 15px; padding: 25px; cursor: pointer; position: relative; overflow: hidden;">
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <div style="font-size: 2.5rem; margin-right: 15px;">👀</div>
+                        <h4 style="color: #ff6b6b; font-size: 1.3rem; margin: 0;">Body Language</h4>
+                    </div>
+                    <div class="mode-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <p style="color: #fff; line-height: 1.6; font-size: 0.95rem;">Crossed arms, slumped shoulders, and avoiding eye contact are all signs a student is checked out or struggling. You learn to read the room like a book.</p>
+                        </div>
+                    </div>
+                    <div style="position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: rgba(255,107,107,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #ff6b6b;">▶</div>
+                </div>
+
+                <!-- Engagement Levels Mode -->
+                <div class="observation-mode" onclick="
+                    document.querySelectorAll('.observation-mode').forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    var detail = this.querySelector('.mode-detail');
+                    var allDetails = document.querySelectorAll('.mode-detail');
+                    allDetails.forEach(d => d.style.maxHeight = '0');
+                    detail.style.maxHeight = '300px';
+                " style="background: rgba(102,126,234,0.1); border: 2px solid #667eea; border-radius: 15px; padding: 25px; cursor: pointer; position: relative; overflow: hidden;">
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <div style="font-size: 2.5rem; margin-right: 15px;">📊</div>
+                        <h4 style="color: #667eea; font-size: 1.3rem; margin: 0;">Engagement Levels</h4>
+                    </div>
+                    <div class="mode-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <p style="color: #fff; line-height: 1.6; font-size: 0.95rem;">Who is participating? Who is quiet today? Who usually talks but does not speak up? Mental attendance check happening every 5 minutes.</p>
+                        </div>
+                    </div>
+                    <div style="position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: rgba(102,126,234,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #667eea;">▶</div>
+                </div>
+
+                <!-- Pacing Cues Mode -->
+                <div class="observation-mode" onclick="
+                    document.querySelectorAll('.observation-mode').forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    var detail = this.querySelector('.mode-detail');
+                    var allDetails = document.querySelectorAll('.mode-detail');
+                    allDetails.forEach(d => d.style.maxHeight = '0');
+                    detail.style.maxHeight = '300px';
+                " style="background: rgba(255,195,0,0.1); border: 2px solid #ffc300; border-radius: 15px; padding: 25px; cursor: pointer; position: relative; overflow: hidden;">
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <div style="font-size: 2.5rem; margin-right: 15px;">⏰</div>
+                        <h4 style="color: #ffc300; font-size: 1.3rem; margin: 0;">Pacing Cues</h4>
+                    </div>
+                    <div class="mode-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <p style="color: #fff; line-height: 1.6; font-size: 0.95rem;">If the students have a confused look on their faces, it means slow down. If they look restless, this means speed up or change activities. Constant calibration.</p>
+                        </div>
+                    </div>
+                    <div style="position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: rgba(255,195,0,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #ffc300;">▶</div>
+                </div>
+
+                <!-- Social Dynamics Mode -->
+                <div class="observation-mode" onclick="
+                    document.querySelectorAll('.observation-mode').forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    var detail = this.querySelector('.mode-detail');
+                    var allDetails = document.querySelectorAll('.mode-detail');
+                    allDetails.forEach(d => d.style.maxHeight = '0');
+                    detail.style.maxHeight = '300px';
+                " style="background: rgba(155,89,182,0.1); border: 2px solid #9b59b6; border-radius: 15px; padding: 25px; cursor: pointer; position: relative; overflow: hidden;">
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <div style="font-size: 2.5rem; margin-right: 15px;">🎭</div>
+                        <h4 style="color: #9b59b6; font-size: 1.3rem; margin: 0;">Social Dynamics</h4>
+                    </div>
+                    <div class="mode-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <p style="color: #fff; line-height: 1.6; font-size: 0.95rem;">Who is isolated or needs to be separated? Who could be a good partner for this struggling student? Social chess happening in real-time.</p>
+                        </div>
+                    </div>
+                    <div style="position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: rgba(155,89,182,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #9b59b6;">▶</div>
+                </div>
+
+                <!-- Work Quality Mode -->
+                <div class="observation-mode" onclick="
+                    document.querySelectorAll('.observation-mode').forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    var detail = this.querySelector('.mode-detail');
+                    var allDetails = document.querySelectorAll('.mode-detail');
+                    allDetails.forEach(d => d.style.maxHeight = '0');
+                    detail.style.maxHeight = '300px';
+                " style="background: rgba(76,209,55,0.1); border: 2px solid #4cd137; border-radius: 15px; padding: 25px; cursor: pointer; position: relative; overflow: hidden;">
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <div style="font-size: 2.5rem; margin-right: 15px;">📝</div>
+                        <h4 style="color: #4cd137; font-size: 1.3rem; margin: 0;">Work Quality</h4>
+                    </div>
+                    <div class="mode-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <p style="color: #fff; line-height: 1.6; font-size: 0.95rem;">Whose work shows understanding? Who needs re-teaching in a small group or one-on-one? Who is ready for enrichment? Quality control scanner activated.</p>
+                        </div>
+                    </div>
+                    <div style="position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: rgba(76,209,55,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #4cd137;">▶</div>
+                </div>
+
+                <!-- Emotional States Mode -->
+                <div class="observation-mode" onclick="
+                    document.querySelectorAll('.observation-mode').forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    var detail = this.querySelector('.mode-detail');
+                    var allDetails = document.querySelectorAll('.mode-detail');
+                    allDetails.forEach(d => d.style.maxHeight = '0');
+                    detail.style.maxHeight = '300px';
+                " style="background: rgba(72,219,251,0.1); border: 2px solid #48dbfb; border-radius: 15px; padding: 25px; cursor: pointer; position: relative; overflow: hidden;">
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <div style="font-size: 2.5rem; margin-right: 15px;">💭</div>
+                        <h4 style="color: #48dbfb; font-size: 1.3rem; margin: 0;">Emotional States</h4>
+                    </div>
+                    <div class="mode-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <p style="color: #fff; line-height: 1.6; font-size: 0.95rem;">That student who is usually energetic seems off today. Is something wrong at home, with another student, or did I miss something? Empathy radar on high alert.</p>
+                        </div>
+                    </div>
+                    <div style="position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: rgba(72,219,251,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #48dbfb;">▶</div>
+                </div>
+
+            </div>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 1.2rem; color: #ccc;">Teachers are constantly observing, assessing, and adjusting in real-time. This skill develops over time and will separate good teachers from great ones. It is pattern recognition, compassion, and quick thinking all at once. You become part detective, part counselor, and part mind reader. It is one of the most mentally demanding parts of the job, and one of the most rewarding when you use what you notice to help a student succeed.</p>
+    </div>
+
+    <!-- 6. Learning Theories -->
+    <div class="section">
+        <h2 class="section-title">6. Learning Theories: The Science Behind Teaching</h2>
+        <p class="section-subtitle">Teaching is not guesswork but is founded on decades of research into how humans learn.</p>
+        
+        <div style="display: flex; gap: 30px; margin-top: 40px; flex-wrap: wrap; justify-content: center;">
+            <!-- Vygotsky Tab -->
+            <div class="theory-tab" onclick="this.classList.toggle('flipped')" style="width: 350px; height: 450px; perspective: 1000px; cursor: pointer;">
+                <div class="theory-tab-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d;">
+                    <!-- Front -->
+                    <div class="theory-tab-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: rgba(255,255,255,0.05); border-radius: 20px; padding: 30px; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <div style="font-size: 5rem; margin-bottom: 30px;">👥</div>
+                        <h3 style="color: #667eea; font-size: 1.8rem; margin-bottom: 10px;">Sociocultural Theory</h3>
+                        <p style="color: #aaa; text-align: center;">Lev Vygotsky</p>
+                        <p style="color: #999; text-align: center; margin-top: 20px; font-size: 0.9rem;">(Click to learn more)</p>
+                    </div>
+                    <!-- Back -->
+                    <div class="theory-tab-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 20px; padding: 30px; border: 1px solid rgba(255,255,255,0.2); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="color: #fff; font-size: 1.6rem; margin-bottom: 20px; text-align: center;">Sociocultural Theory</h3>
+                        <ul style="color: #fff; line-height: 2; font-size: 1rem; list-style: none; padding: 0;">
+                            <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0;">•</span>
+                                Russian psychologist and educator
+                            </li>
+                            <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0;">•</span>
+                                Highlighted social interaction, language, and culture are important for cognitive development
+                            </li>
+                            <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0;">•</span>
+                                Emphasized the role adults and peers have in guiding learning, contrasting with Piaget's focus on individual exploration
+                            </li>
+                        </ul>
+                        <p style="color: rgba(255,255,255,0.8); text-align: center; margin-top: 20px; font-size: 0.9rem;">(Click to flip back)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Piaget Tab -->
+            <div class="theory-tab" onclick="this.classList.toggle('flipped')" style="width: 350px; height: 450px; perspective: 1000px; cursor: pointer;">
+                <div class="theory-tab-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d;">
+                    <!-- Front -->
+                    <div class="theory-tab-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: rgba(255,255,255,0.05); border-radius: 20px; padding: 30px; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <div style="font-size: 5rem; margin-bottom: 30px;">🧠</div>
+                        <h3 style="color: #667eea; font-size: 1.8rem; margin-bottom: 10px;">Cognitive Theory</h3>
+                        <p style="color: #aaa; text-align: center;">Jean Piaget</p>
+                        <p style="color: #999; text-align: center; margin-top: 20px; font-size: 0.9rem;">(Click to learn more)</p>
+                    </div>
+                    <!-- Back -->
+                    <div class="theory-tab-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #764ba2, #667eea); border-radius: 20px; padding: 30px; border: 1px solid rgba(255,255,255,0.2); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="color: #fff; font-size: 1.6rem; margin-bottom: 20px; text-align: center;">Cognitive Theory</h3>
+                        <ul style="color: #fff; line-height: 2; font-size: 1rem; list-style: none; padding: 0;">
+                            <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0;">•</span>
+                                Swiss psychologist, biologist, and epistemologist
+                            </li>
+                            <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0;">•</span>
+                                Developed theory of cognitive development
+                            </li>
+                            <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                <span style="position: absolute; left: 0;">•</span>
+                                Observed his own children and their problem-solving abilities
+                            </li>
+                        </ul>
+                        <p style="color: rgba(255,255,255,0.8); text-align: center; margin-top: 20px; font-size: 0.9rem;">(Click to flip back)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .theory-tab.flipped .theory-tab-inner {
+                transform: rotateY(180deg);
+            }
+        </style>
+
+        <p style="margin-top: 40px; font-size: 1.2rem; color: #ccc;">The best teachers blend these theories based on content, students, and context. Understanding the science of learning makes teaching intentional and effective, not accidental. You are not just winging it, but applying research-backed strategies that will actually work. Teachers need to understand "WHY" something works, so they can adapt and pivot in any situation. That is the difference between someone who teaches and someone who transforms how students think.</p>
+    </div>
+
+    <!-- 7. Philosophy of Education -->
+    <div class="section">
+        <h2 class="section-title">7. Philosophy of Education: Your North Star</h2>
+        <p class="section-subtitle">What do you believe about education? Your philosophy guides every decision you make.</p>
+        
+        <p style="margin-top: 40px; font-size: 0.9rem; color: #999; font-style: italic; text-align: center;">Click each philosophy to explore</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-top: 40px;">
+            <!-- Essentialism -->
+            <div class="philosophy-tab" onclick="this.classList.toggle('flipped')" style="height: 380px; perspective: 1000px; cursor: pointer;">
+                <div class="philosophy-tab-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d;">
+                    <div class="philosophy-tab-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15)); border-radius: 20px; padding: 40px; border: 2px solid rgba(102, 126, 234, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">📚</div>
+                        <h3 style="color: #667eea; font-size: 2.2rem; margin-bottom: 15px; text-align: center;">Essentialism</h3>
+                        <p style="color: #aaa; text-align: center; font-size: 1rem; font-style: italic;">"Back to Basics"</p>
+                    </div>
+                    <div class="philosophy-tab-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <ul style="color: #fff; line-height: 2; font-size: 1.05rem; list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;">• Focus on core subjects: reading, writing, math, science</li>
+                            <li style="margin-bottom: 12px;">• Teacher-centered: you're the authority</li>
+                            <li style="margin-bottom: 12px;">• Traditional curriculum works</li>
+                            <li style="margin-bottom: 12px;">• Master the basics before moving on</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Perennialism -->
+            <div class="philosophy-tab" onclick="this.classList.toggle('flipped')" style="height: 380px; perspective: 1000px; cursor: pointer;">
+                <div class="philosophy-tab-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d;">
+                    <div class="philosophy-tab-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(155, 89, 182, 0.15), rgba(142, 68, 173, 0.15)); border-radius: 20px; padding: 40px; border: 2px solid rgba(155, 89, 182, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🏛️</div>
+                        <h3 style="color: #9b59b6; font-size: 2.2rem; margin-bottom: 15px; text-align: center;">Perennialism</h3>
+                        <p style="color: #aaa; text-align: center; font-size: 1rem; font-style: italic;">"Timeless Truths"</p>
+                    </div>
+                    <div class="philosophy-tab-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #9b59b6, #8e44ad); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <ul style="color: #fff; line-height: 2; font-size: 1.05rem; list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;">• Timeless truths and classic texts</li>
+                            <li style="margin-bottom: 12px;">• Great books from history</li>
+                            <li style="margin-bottom: 12px;">• Critical thinking through discussion</li>
+                            <li style="margin-bottom: 12px;">• Universal knowledge for everyone</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progressivism -->
+            <div class="philosophy-tab" onclick="this.classList.toggle('flipped')" style="height: 380px; perspective: 1000px; cursor: pointer;">
+                <div class="philosophy-tab-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d;">
+                    <div class="philosophy-tab-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(76, 209, 55, 0.15), rgba(72, 219, 251, 0.15)); border-radius: 20px; padding: 40px; border: 2px solid rgba(76, 209, 55, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🚀</div>
+                        <h3 style="color: #4cd137; font-size: 2.2rem; margin-bottom: 15px; text-align: center;">Progressivism</h3>
+                        <p style="color: #aaa; text-align: center; font-size: 1rem; font-style: italic;">"Learn by Doing"</p>
+                    </div>
+                    <div class="philosophy-tab-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #4cd137, #48dbfb); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <ul style="color: #fff; line-height: 2; font-size: 1.05rem; list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;">• Student-centered learning</li>
+                            <li style="margin-bottom: 12px;">• Hands-on, real-world experiences</li>
+                            <li style="margin-bottom: 12px;">• Learn by doing, not just listening</li>
+                            <li style="margin-bottom: 12px;">• Prepare kids for a changing world</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Existentialism -->
+            <div class="philosophy-tab" onclick="this.classList.toggle('flipped')" style="height: 380px; perspective: 1000px; cursor: pointer;">
+                <div class="philosophy-tab-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d;">
+                    <div class="philosophy-tab-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(255, 195, 0, 0.15), rgba(255, 152, 0, 0.15)); border-radius: 20px; padding: 40px; border: 2px solid rgba(255, 195, 0, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🎨</div>
+                        <h3 style="color: #ffc300; font-size: 2.2rem; margin-bottom: 15px; text-align: center;">Existentialism</h3>
+                        <p style="color: #aaa; text-align: center; font-size: 1rem; font-style: italic;">"Create Your Meaning"</p>
+                    </div>
+                    <div class="philosophy-tab-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #ffc300, #ff9800); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <ul style="color: #fff; line-height: 2; font-size: 1.05rem; list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;">• Each student creates their own meaning</li>
+                            <li style="margin-bottom: 12px;">• Individual choice and freedom</li>
+                            <li style="margin-bottom: 12px;">• Self-directed learning paths</li>
+                            <li style="margin-bottom: 12px;">• Personal responsibility matters</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Behaviorism -->
+            <div class="philosophy-tab" onclick="this.classList.toggle('flipped')" style="height: 380px; perspective: 1000px; cursor: pointer;">
+                <div class="philosophy-tab-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d;">
+                    <div class="philosophy-tab-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(255, 159, 64, 0.15)); border-radius: 20px; padding: 40px; border: 2px solid rgba(255, 107, 107, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🎯</div>
+                        <h3 style="color: #ff6b6b; font-size: 2.2rem; margin-bottom: 15px; text-align: center;">Behaviorism</h3>
+                        <p style="color: #aaa; text-align: center; font-size: 1rem; font-style: italic;">"Actions Speak"</p>
+                    </div>
+                    <div class="philosophy-tab-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #ff6b6b, #ff9f40); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <ul style="color: #fff; line-height: 2; font-size: 1.05rem; list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;">• Rewards and consequences shape behavior</li>
+                            <li style="margin-bottom: 12px;">• Observable actions matter most</li>
+                            <li style="margin-bottom: 12px;">• Clear expectations and structure</li>
+                            <li style="margin-bottom: 12px;">• Practice makes permanent</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Constructivism -->
+            <div class="philosophy-tab" onclick="this.classList.toggle('flipped')" style="height: 380px; perspective: 1000px; cursor: pointer;">
+                <div class="philosophy-tab-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d;">
+                    <div class="philosophy-tab-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, rgba(72, 219, 251, 0.15), rgba(102, 126, 234, 0.15)); border-radius: 20px; padding: 40px; border: 2px solid rgba(72, 219, 251, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🏗️</div>
+                        <h3 style="color: #48dbfb; font-size: 2.2rem; margin-bottom: 15px; text-align: center;">Constructivism</h3>
+                        <p style="color: #aaa; text-align: center; font-size: 1rem; font-style: italic;">"Build Understanding"</p>
+                    </div>
+                    <div class="philosophy-tab-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(135deg, #48dbfb, #667eea); border-radius: 20px; padding: 30px; border: 2px solid rgba(255,255,255,0.3); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <ul style="color: #fff; line-height: 2; font-size: 1.05rem; list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;">• Students build their own understanding</li>
+                            <li style="margin-bottom: 12px;">• Active learning through discovery</li>
+                            <li style="margin-bottom: 12px;">• Connect new info to what they know</li>
+                            <li style="margin-bottom: 12px;">• You're the guide, they're the explorer</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .philosophy-tab.flipped .philosophy-tab-inner {
+                transform: rotateY(180deg);
+            }
+            .philosophy-tab:hover .philosophy-tab-inner {
+                transform: scale(1.05);
+            }
+            .philosophy-tab.flipped:hover .philosophy-tab-inner {
+                transform: rotateY(180deg) scale(1.05);
+            }
+        </style>
+
+        <div style="margin-top: 60px; text-align: center; padding: 40px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); border-radius: 20px; border: 2px solid rgba(102, 126, 234, 0.3);">
+            <div style="font-size: 2.5rem; margin-bottom: 20px;">💡</div>
+            <p style="font-size: 1.3rem; color: #667eea; font-weight: bold; line-height: 1.8;">Remember: The longer you teach, the more your personal philosophy will develop.</p>
+        </div>
+    </div>
+
+    <!-- 8. Bloom's Taxonomy -->
+    <div class="section">
+        <h2 class="section-title">8. Bloom's Taxonomy</h2>
+        <p class="section-subtitle">Benjamin Bloom designed the framework for categorizing educational goals. This helps teachers structure lessons and assessments to encourage higher levels of thinking.</p>
+        
+        <p style="margin-top: 40px; font-size: 0.9rem; color: #999; font-style: italic; text-align: center;">Climb the pyramid of thinking - Click each level to explore</p>
+
+        <div style="margin-top: 60px; position: relative;">
+            
+            <!-- Level 6: Create (Top - Smallest) -->
+            <div class="bloom-pyramid-level" onclick="
+                var detail = this.querySelector('.bloom-detail');
+                var arrow = this.querySelector('.bloom-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '300px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="max-width: 600px; margin: 0 auto 20px; background: linear-gradient(135deg, #ff6b6b, #ff9f40); border-radius: 15px; padding: 25px 40px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4); position: relative;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 2.5rem;">🎨</div>
+                        <h3 style="font-size: 1.8rem; margin: 0; color: #fff; font-weight: bold;">6. Create</h3>
+                    </div>
+                    <div class="bloom-arrow" style="font-size: 1.5rem; color: #fff; transition: transform 0.3s ease;">►</div>
+                </div>
+                <div class="bloom-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <p style="color: rgba(255,255,255,0.95); margin-top: 15px; line-height: 1.6;">Creating is to develop, design, invent, or generate something new based on all the learning.</p>
+                    <p style="color: #fff; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; font-weight: 500;"><strong>Example:</strong> Create a new bar graph by asking which zoo animal they would want as a pet.</p>
+                </div>
+            </div>
+
+            <!-- Level 5: Evaluate -->
+            <div class="bloom-pyramid-level" onclick="
+                var detail = this.querySelector('.bloom-detail');
+                var arrow = this.querySelector('.bloom-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '300px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="max-width: 700px; margin: 0 auto 20px; background: linear-gradient(135deg, #ffc300, #ff9800); border-radius: 15px; padding: 25px 40px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(255, 195, 0, 0.4);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 2.5rem;">⚖️</div>
+                        <h3 style="font-size: 1.8rem; margin: 0; color: #fff; font-weight: bold;">5. Evaluate</h3>
+                    </div>
+                    <div class="bloom-arrow" style="font-size: 1.5rem; color: #fff; transition: transform 0.3s ease;">►</div>
+                </div>
+                <div class="bloom-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <p style="color: rgba(255,255,255,0.95); margin-top: 15px; line-height: 1.6;">Evaluating means critiquing, assessing, recommending, or making a judgment based on research.</p>
+                    <p style="color: #fff; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; font-weight: 500;"><strong>Example:</strong> What is the most popular favorite zoo animal of the bar graph?</p>
+                </div>
+            </div>
+
+            <!-- Level 4: Analyze -->
+            <div class="bloom-pyramid-level" onclick="
+                var detail = this.querySelector('.bloom-detail');
+                var arrow = this.querySelector('.bloom-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '300px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="max-width: 800px; margin: 0 auto 20px; background: linear-gradient(135deg, #4cd137, #48dbfb); border-radius: 15px; padding: 25px 40px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(76, 209, 55, 0.4);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 2.5rem;">🔍</div>
+                        <h3 style="font-size: 1.8rem; margin: 0; color: #fff; font-weight: bold;">4. Analyze</h3>
+                    </div>
+                    <div class="bloom-arrow" style="font-size: 1.5rem; color: #fff; transition: transform 0.3s ease;">►</div>
+                </div>
+                <div class="bloom-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <p style="color: rgba(255,255,255,0.95); margin-top: 15px; line-height: 1.6;">Analyzing breaks down parts of a concept for deeper analysis to compare, contrast, organize, or categorize something.</p>
+                    <p style="color: #fff; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; font-weight: 500;"><strong>Example:</strong> What is the difference between the monkeys and the hippos for the favorite zoo animal?</p>
+                </div>
+            </div>
+
+            <!-- Level 3: Apply -->
+            <div class="bloom-pyramid-level" onclick="
+                var detail = this.querySelector('.bloom-detail');
+                var arrow = this.querySelector('.bloom-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '300px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="max-width: 900px; margin: 0 auto 20px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 15px; padding: 25px 40px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 2.5rem;">🛠️</div>
+                        <h3 style="font-size: 1.8rem; margin: 0; color: #fff; font-weight: bold;">3. Apply</h3>
+                    </div>
+                    <div class="bloom-arrow" style="font-size: 1.5rem; color: #fff; transition: transform 0.3s ease;">►</div>
+                </div>
+                <div class="bloom-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <p style="color: rgba(255,255,255,0.95); margin-top: 15px; line-height: 1.6;">Applying requires using existing knowledge in a new context or following a procedure.</p>
+                    <p style="color: #fff; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; font-weight: 500;"><strong>Example:</strong> How many more students like llamas over gorillas as their favorite zoo animal?</p>
+                </div>
+            </div>
+
+            <!-- Level 2: Understand -->
+            <div class="bloom-pyramid-level" onclick="
+                var detail = this.querySelector('.bloom-detail');
+                var arrow = this.querySelector('.bloom-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '300px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="max-width: 1000px; margin: 0 auto 20px; background: linear-gradient(135deg, #9b59b6, #8e44ad); border-radius: 15px; padding: 25px 40px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(155, 89, 182, 0.4);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 2.5rem;">💡</div>
+                        <h3 style="font-size: 1.8rem; margin: 0; color: #fff; font-weight: bold;">2. Understand</h3>
+                    </div>
+                    <div class="bloom-arrow" style="font-size: 1.5rem; color: #fff; transition: transform 0.3s ease;">►</div>
+                </div>
+                <div class="bloom-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <p style="color: rgba(255,255,255,0.95); margin-top: 15px; line-height: 1.6;">Understanding means to summarize, classify, explain, or report something</p>
+                    <p style="color: #fff; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; font-weight: 500;"><strong>Example:</strong> Explain what the bars in the graph represent.</p>
+                </div>
+            </div>
+
+            <!-- Level 1: Remember (Bottom - Widest) -->
+            <div class="bloom-pyramid-level" onclick="
+                var detail = this.querySelector('.bloom-detail');
+                var arrow = this.querySelector('.bloom-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '300px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="max-width: 100%; margin: 0 auto 20px; background: linear-gradient(135deg, #3498db, #2980b9); border-radius: 15px; padding: 25px 40px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(52, 152, 219, 0.4);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 2.5rem;">📚</div>
+                        <h3 style="font-size: 1.8rem; margin: 0; color: #fff; font-weight: bold;">1. Remember</h3>
+                    </div>
+                    <div class="bloom-arrow" style="font-size: 1.5rem; color: #fff; transition: transform 0.3s ease;">►</div>
+                </div>
+                <div class="bloom-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <p style="color: rgba(255,255,255,0.95); margin-top: 15px; line-height: 1.6;">Remembering involves being able to recall, define, duplicate, or label.</p>
+                    <p style="color: #fff; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; font-weight: 500;"><strong>Example:</strong> How many students chose llamas as their favorite zoo animal based on the bar graph?</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="margin-top: 60px; text-align: center; padding: 30px; background: rgba(255,255,255,0.05); border-radius: 15px; border: 2px solid rgba(102, 126, 234, 0.3);">
+            <p style="font-size: 1.2rem; color: #667eea; font-weight: bold; margin-bottom: 10px;">📈 Building Deeper Understanding</p>
+            <p style="font-size: 1rem; color: #ccc; line-height: 1.6;">Each level builds upon the previous, moving from simple recall to complex creation. Great lessons incorporate multiple levels to deepen learning!</p>
+        </div>
+    </div>
+
+    <!-- 9. Code of Ethics -->
+    <div class="section">
+        <h2 class="section-title">9. Code of Ethics: The Sacred Trust</h2>
+        <p class="section-subtitle">Teaching is more than a job, it is a profession built on ethical principles and trust.</p>
+        
+        <p style="margin-top: 40px; font-size: 0.9rem; color: #999; font-style: italic; text-align: center;">Click each principle to explore</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-top: 40px;">
+            
+            <!-- Professional Responsibility -->
+            <div class="ethics-card" onclick="
+                var card = this;
+                var detail = card.querySelector('.ethics-detail');
+                var arrow = card.querySelector('.ethics-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '500px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="cursor: pointer; background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15)); border-radius: 20px; padding: 30px; border: 2px solid rgba(102, 126, 234, 0.4); transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <div style="font-size: 3rem; margin-right: 20px;">🤝</div>
+                    <h3 style="color: #667eea; font-size: 1.5rem; margin: 0;">Professional Responsibility</h3>
+                </div>
+                <div class="ethics-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                        <p style="color: #fff; line-height: 1.6;">Teachers maintain high standards of practice, continue learning, and stay current in their field. You are never done growing as an educator.</p>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: #667eea; font-size: 0.9rem; font-style: italic;"><span class="ethics-arrow" style="display: inline-block; transition: transform 0.3s ease;">►</span> Click to explore</p>
+            </div>
+
+            <!-- Student Welfare -->
+            <div class="ethics-card" onclick="
+                var card = this;
+                var detail = card.querySelector('.ethics-detail');
+                var arrow = card.querySelector('.ethics-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '500px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="cursor: pointer; background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(255, 159, 64, 0.15)); border-radius: 20px; padding: 30px; border: 2px solid rgba(255, 107, 107, 0.4); transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <div style="font-size: 3rem; margin-right: 20px;">🛡️</div>
+                    <h3 style="color: #ff6b6b; font-size: 1.5rem; margin: 0;">Student Welfare</h3>
+                </div>
+                <div class="ethics-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                        <p style="color: #fff; line-height: 1.6;">Students' best interests come first, as always. This means putting student well-being and safety above all else, and creating safe learning environments.</p>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: #ff6b6b; font-size: 0.9rem; font-style: italic;"><span class="ethics-arrow" style="display: inline-block; transition: transform 0.3s ease;">►</span> Click to explore</p>
+            </div>
+
+            <!-- Fairness & Equity -->
+            <div class="ethics-card" onclick="
+                var card = this;
+                var detail = card.querySelector('.ethics-detail');
+                var arrow = card.querySelector('.ethics-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '500px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="cursor: pointer; background: linear-gradient(135deg, rgba(76, 209, 55, 0.15), rgba(72, 219, 251, 0.15)); border-radius: 20px; padding: 30px; border: 2px solid rgba(76, 209, 55, 0.4); transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <div style="font-size: 3rem; margin-right: 20px;">⚖️</div>
+                    <h3 style="color: #4cd137; font-size: 1.5rem; margin: 0;">Fairness & Equity</h3>
+                </div>
+                <div class="ethics-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                        <p style="color: #fff; line-height: 1.6;">Treat all students with respect and dignity. No favoritism. No discrimination. Every child deserves your best.</p>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: #4cd137; font-size: 0.9rem; font-style: italic;"><span class="ethics-arrow" style="display: inline-block; transition: transform 0.3s ease;">►</span> Click to explore</p>
+            </div>
+
+            <!-- Confidentiality -->
+            <div class="ethics-card" onclick="
+                var card = this;
+                var detail = card.querySelector('.ethics-detail');
+                var arrow = card.querySelector('.ethics-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '500px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="cursor: pointer; background: linear-gradient(135deg, rgba(155, 89, 182, 0.15), rgba(142, 68, 173, 0.15)); border-radius: 20px; padding: 30px; border: 2px solid rgba(155, 89, 182, 0.4); transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <div style="font-size: 3rem; margin-right: 20px;">🤐</div>
+                    <h3 style="color: #9b59b6; font-size: 1.5rem; margin: 0;">Confidentiality</h3>
+                </div>
+                <div class="ethics-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                        <p style="color: #fff; line-height: 1.6;">What students share stays private (unless safety is at risk). Trust is earned through care and respect.</p>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: #9b59b6; font-size: 0.9rem; font-style: italic;"><span class="ethics-arrow" style="display: inline-block; transition: transform 0.3s ease;">►</span> Click to explore</p>
+            </div>
+
+            <!-- Integrity -->
+            <div class="ethics-card" onclick="
+                var card = this;
+                var detail = card.querySelector('.ethics-detail');
+                var arrow = card.querySelector('.ethics-arrow');
+                var isExpanded = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+                
+                if (isExpanded) {
+                    detail.style.maxHeight = '0';
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    detail.style.maxHeight = '500px';
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            " style="cursor: pointer; background: linear-gradient(135deg, rgba(255, 195, 0, 0.15), rgba(255, 152, 0, 0.15)); border-radius: 20px; padding: 30px; border: 2px solid rgba(255, 195, 0, 0.4); transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <div style="font-size: 3rem; margin-right: 20px;">🎯</div>
+                    <h3 style="color: #ffc300; font-size: 1.5rem; margin: 0;">Integrity</h3>
+                </div>
+                <div class="ethics-detail" style="max-height: 0; overflow: hidden; transition: max-height 0.4s ease;">
+                    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                        <p style="color: #fff; line-height: 1.6;">Be honest in assessment, transparent with parents, and truthful in all professional dealings because your character matters.</p>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: #ffc300; font-size: 0.9rem; font-style: italic;"><span class="ethics-arrow" style="display: inline-block; transition: transform 0.3s ease;">►</span> Click to explore</p>
+            </div>
+        </div>
+
+        <style>
+            .ethics-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            }
+        </style>
+
+        <div class="quote" style="margin-top: 60px;">
+            "Parents trust you with their most precious treasure. That is not a responsibility to take lightly. It is an honor that should inspire you every single day."
+        </div>
+    </div>
+
+
+    <!-- The Truth -->
+    <div class="section">
+        <h2 class="section-title">The Truth About Teaching</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-top: 40px;">
+            <div style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(255, 159, 64, 0.15)); border-radius: 20px; padding: 40px; border: 2px solid rgba(255, 107, 107, 0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="font-size: 4rem; text-align: center; margin-bottom: 20px;">💰</div>
+                <h3 style="color: #ff6b6b; font-size: 2rem; text-align: center; margin-bottom: 20px;">The Challenges</h3>
+                <p style="color: #ccc; line-height: 1.8; font-size: 1.05rem;">The pay is not great, and you might end up buying supplies out of your own pocket. The hours can feel endless, and burning out can hit hard when you least expect it. There will definitely be times when you will question your impact.</p>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.08), rgba(255, 159, 64, 0.08)); border-radius: 20px; padding: 40px; border: 2px solid rgba(255, 107, 107, 0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(255, 107, 107, 0.6)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 107, 107, 0.2)'">
+                <div style="font-size: 4rem; text-align: center; margin-bottom: 20px;">❤️</div>
+                <h3 style="color: #ff6b6b; font-size: 2rem; text-align: center; margin-bottom: 20px;">The Rewards</h3>
+                <p style="color: #ccc; line-height: 1.8; font-size: 1.05rem;">You will get heartfelt thank-you notes that can really tug on your heartstrings. That moment when a concept clicks for a student, and they start to believe in themselves again, is just amazing. Knowing you're that encouragement of hope pushing them to do their best, is super rewarding. And down the line, you'll get to proudly attend their graduations!</p>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15)); border-radius: 20px; padding: 40px; border: 2px solid rgba(102, 126, 234, 0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="font-size: 4rem; text-align: center; margin-bottom: 20px;">🎯</div>
+                <h3 style="color: #667eea; font-size: 2rem; text-align: center; margin-bottom: 20px;">The Impact</h3>
+                <p style="color: #ccc; line-height: 1.8; font-size: 1.05rem;">Years later, students will remember you. They will tell you that you inspired them to become a doctor, follow their dreams, or push through tough times. Especially when you help pull a student out of a dark place, and you see them blossom, it is like feeling like no other. They will remember how you made them feel, and those memories will stick with them for life.</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 60px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); border-radius: 20px; padding: 50px; border: 2px solid rgba(102, 126, 234, 0.3);">
+            <p style="font-size: 1.4rem; line-height: 1.9; color: #ccc; text-align: center; font-style: italic;">
+                "Teaching is not for everyone. It takes heart, grit, creativity, and a solid belief that every student deserves a shot at success. If you show up every day, give it your all, and support your students, you will change lives. There's really nothing better than that."
+            </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px; padding: 70px 40px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 20px; box-shadow: 0 20px 60px rgba(102, 126, 234, 0.5); position: relative; overflow: hidden;">
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1), transparent); pointer-events: none;"></div>
+            <div style="position: relative; z-index: 2;">
+                <h3 style="font-size: 3rem; margin-bottom: 30px; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">So, are you ready?</h3>
+                <p style="font-size: 1.5rem; max-width: 900px; margin: 0 auto 30px; line-height: 1.8;">The classroom is waiting, and the students need you. The world needs more teachers who see this as much more than just a job; it is a calling only special ones can answer. Just like the dinosaurs, students have a wild nature that can be intense, loud, and unpredictable, but also amazing and fun to observe.</p>
+                <div style="margin-top: 40px;">
+                    <p style="font-size: 2rem; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">TEACHING...</p>
+                    <p style="font-size: 1.8rem; font-weight: bold; letter-spacing: 1px;">The Front Lines are Behind the Desk!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
